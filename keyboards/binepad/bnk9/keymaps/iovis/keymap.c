@@ -72,8 +72,10 @@ const uint16_t PROGMEM combo_mouse[] = {MY_BTN4, MY_BRWS, COMBO_END};
 const uint16_t PROGMEM combo_mpv[] = {KC_SPC, MY_BTN4, COMBO_END};
 const uint16_t PROGMEM combo_num[] = {KC_F, KC_UP, COMBO_END};
 const uint16_t PROGMEM combo_call[] = {KC_UP, KC_ESC, COMBO_END};
-const uint16_t PROGMEM combo_base_sidebar[] = {KC_SPC, KC_LEFT, COMBO_END};
+
 const uint16_t PROGMEM combo_base_quit[] = {KC_F, KC_LEFT, COMBO_END};
+const uint16_t PROGMEM combo_base_theater[] = {KC_ESC, KC_RIGHT, COMBO_END};
+const uint16_t PROGMEM combo_base_sidebar[] = {KC_SPC, KC_LEFT, COMBO_END};
 const uint16_t PROGMEM combo_base_enter[] = {MY_BRWS, KC_RGHT, COMBO_END};
 
 // LAYER_MOUSE
@@ -98,8 +100,9 @@ const uint16_t PROGMEM combo_call_base[] = {LSG(KC_R), G(KC_L), COMBO_END};
 // clang-format off
 combo_t key_combos[] = {
     COMBO(combo_boot, QK_BOOT),
-    COMBO(combo_base_sidebar, C(KC_S)),
     COMBO(combo_base_quit, KC_Q),
+    COMBO(combo_base_sidebar, C(KC_S)),
+    COMBO(combo_base_theater, KC_T),
     COMBO(combo_base_enter, KC_ENTER),
 
     COMBO(combo_mouse, TG(LAYER_MOUSE)),
