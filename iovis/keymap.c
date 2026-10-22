@@ -167,6 +167,17 @@ void leader_end_user(void) {
         layer_move(LAYER_GAME);
     } else if (leader_sequence_one_key(KC_F)) {
         layer_move(current_base_layer);
+    } else if (leader_sequence_one_key(KC_B)) {
+        switch (current_base_layer) {
+            case LAYER_BASE:
+                current_base_layer = LAYER_LINUX;
+                break;
+            case LAYER_LINUX:
+                current_base_layer = LAYER_BASE;
+                break;
+        }
+
+        layer_move(current_base_layer);
     } else if (leader_sequence_one_key(KC_N)) { // Enable NKRO
         clear_keyboard();
         keymap_config.nkro = true;
