@@ -149,7 +149,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             return false;
 
         case MY_BTN4:
-            if (record->tap.count == 0 && current_os == OS_MACOS) {
+            if (record->tap.count == 0 && (current_os == OS_MACOS || current_os == OS_IOS)) {
                 if (record->event.pressed) {
                     register_code(KC_LALT);
                 } else {
@@ -158,7 +158,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 return false;
             }
 
-            // Let QMK produce MS_BTN4 on tap or LCTL on a non-macOS hold.
+            // Let QMK produce MS_BTN4 on tap or LCTL on a non-Apple hold.
             return true;
     }
 
