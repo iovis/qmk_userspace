@@ -5,11 +5,8 @@
 
 #include "./rgb.h" // IWYU pragma: keep
 
-enum custom_keycodes {
-    MY_BRWS = SAFE_RANGE,
-};
-
 // clang-format off
+#define MY_BRWS LGUI_T(KC_F)
 #define MY_BTN4 LCTL_T(MS_BTN4)
 #define MY_SPC  LCTL_T(KC_SPC)
 #define MY_H    LCTL_T(KC_H)
@@ -133,23 +130,21 @@ bool process_detected_host_os_user(os_variant_t detected_os) {
 }
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    const bool apple_host = current_os == OS_MACOS || current_os == OS_IOS;
+
     switch (keycode) {
         case MY_BRWS:
+            // Let QMK press or release Left GUI on hold.
+            if (record->tap.count == 0) return true;
+
             if (record->event.pressed) {
-                switch (current_os) {
-                    case OS_MACOS:
-                    case OS_IOS:
-                        tap_code16(G(C(A(KC_F))));
-                        break;
-                    default:
-                        tap_code16(G(KC_F));
-                        break;
-                }
+                tap_code16(apple_host ? G(C(A(KC_F))) : G(KC_F));
             }
+
             return false;
 
         case MY_BTN4:
-            if (record->tap.count == 0 && (current_os == OS_MACOS || current_os == OS_IOS)) {
+            if (record->tap.count == 0 && apple_host) {
                 if (record->event.pressed) {
                     register_code(KC_LALT);
                 } else {
